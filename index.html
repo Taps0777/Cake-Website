@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feb9 Cake Studio | Fresh Cakes Delivered</title>
+  <meta name="description" content="Feb9 Cake Studio - modern cake shop website with product catalog, cart, and checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8yYVv1V8p4YF3oH0zYJ0f3R9i9Q0h3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-orb orb-three" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Feb9 Cake Studio home">
+        <i class="fa-solid fa-cake-candles"></i>
+        <span>Feb9 Cake Studio</span>
+      </a>
+      <nav class="main-nav">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="openCartBtn" class="cart-btn" type="button" aria-label="Open shopping cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Cart</span>
+        <strong id="cartCountBadge">0</strong>
+      </button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero reveal">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Freshly baked with love</p>
+          <h1>Handcrafted Cakes For Every Celebration</h1>
+          <p>
+            Browse premium cakes, customize your order, and get doorstep delivery.
+            Free delivery on orders above <strong>₹500</strong>.
+          </p>
+          <a class="primary-btn" href="#products">Shop Now</a>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Decorated celebration cake">
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products-section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Bestselling Cakes</h2>
+          <p>Search, filter, and add your favorites to cart.</p>
+        </div>
+        <div class="controls">
+          <div id="categoryFilters" class="chips" role="group" aria-label="Category filters"></div>
+          <label class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="Search cakes..." aria-label="Search products">
+          </label>
+        </div>
+        <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section reveal">
+      <div class="container about-grid">
+        <div>
+          <h3>Why Feb9 Cake Studio?</h3>
+          <ul class="feature-list">
+            <li>Premium ingredients and made-to-order freshness</li>
+            <li>Same day delivery options in select areas</li>
+            <li>Custom designs for birthdays, weddings, and events</li>
+          </ul>
+        </div>
+        <div class="metrics">
+          <article><strong>4.9/5</strong><span>Average Rating</span></article>
+          <article><strong>5,000+</strong><span>Happy Customers</span></article>
+          <article><strong>40 min</strong><span>Avg. Delivery Time</span></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer reveal">
+    <div class="container footer-grid">
+      <div>
+        <h4>Feb9 Cake Studio</h4>
+        <p>Creating sweet moments, one cake at a time.</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>+91 98765 43210</p>
+        <p>orders@cakestudio.com</p>
+      </div>
+      <div>
+        <h5>Hours</h5>
+        <p>Mon-Sun: 9:00 AM - 10:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCartBtn" type="button" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <p><span>Subtotal</span><strong id="subtotalValue">₹0</strong></p>
+      <p><span>Delivery</span><strong id="deliveryValue">₹0</strong></p>
+      <p class="total-row"><span>Total</span><strong id="totalValue">₹0</strong></p>
+      <small>Free delivery for orders above ₹500</small>
+      <button id="checkoutBtn" class="primary-btn" type="button">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <section id="checkoutModal" class="checkout-modal" aria-hidden="true">
+    <div class="checkout-panel">
+      <div class="checkout-head">
+        <h3>Checkout</h3>
+        <button id="closeCheckoutBtn" type="button" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="checkoutForm" novalidate>
+        <label>Full Name<input name="name" type="text" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Phone<input name="phone" type="tel" required></label>
+        <label>Delivery Address<textarea name="address" rows="3" required></textarea></label>
+        <label>Special Instructions<textarea name="notes" rows="2" placeholder="Optional"></textarea></label>
+        <button class="primary-btn" type="submit">Place Order</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="./script.js"></script>
+</body>
+</html>
